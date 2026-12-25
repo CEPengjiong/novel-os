@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本机回传 · NOVEL OS</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f5;color:#20342f;font:16px/1.7 system-ui;margin:0;padding:6vh 5vw}
+main{margin:auto;max-width:660px}small{color:#276557;font-weight:bold;letter-spacing:2px}
+p,output{color:#55655f}textarea{display:block;background:white;border:1px solid #c7d3cc;resize:vertical;border-radius:14px;font:17px/1.9 serif;padding:20px;width:100%;height:42vh;margin:20px 0;outline-color:#256959}
+button{background:#195c4c;color:white;padding:12px 22px;border:0;border-radius:9px;font-weight:bold;cursor:pointer}button:disabled{opacity:.5}output{display:block;margin-top:12px}
+</style>
+<main><small>NOVEL OS　 /　 本机联调</small><h1>回传候选稿</h1>
+<p>这里只接收一个选段的替换文字。请粘贴改写结果，去掉解释和引号。作者将在写作台对照原文并决定是否采纳。</p>
+<textarea aria-label="候选稿" placeholder="输入候选文字…" maxlength="8000"></textarea>
+<button disabled>提交候选稿</button><output aria-live="polite">只接收首份建议，提交后不能更改。</output></main>
+<script>
+const token=location.hash.slice(1),field=document.querySelector('textarea'),button=document.querySelector('button'),note=document.querySelector('output');
+history.replaceState(null,'','/reply');
+if(!/^[a-f0-9]{64}$/.test(token))note.textContent='请从写作台重新打开回传页。';
+else field.oninput=()=>button.disabled=!field.value.trim();
+button.onclick=async()=>{
+ button.disabled=true;field.readOnly=true;
+ try{
+  const r=await fetch('/suggest',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({replacement:field.value})});
+  if(!r.ok||!(await r.json()).received)throw Error();
+  note.textContent='已送达。请回到写作台点击「取回改写建议」。尚未保存或批准。';
+ }catch{button.disabled=false;field.readOnly=false;note.textContent='未确认送达。请回写作台检查是否已收到，或重新建立请求。'}
+}
+</script></html>

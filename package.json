@@ -1,0 +1,30 @@
+{
+  "name": "novel-os",
+  "private": true,
+  "version": "0.6.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.24.0 <25"
+  },
+  "scripts": {
+    "start": "node scripts/launch.mjs start",
+    "check-host": "node scripts/launch.mjs check",
+    "build": "node scripts/build.ts",
+    "test": "node --test test/core.test.ts test/editor.test.ts test/lab.test.ts test/v5.test.ts",
+    "lab": "node src/lab.ts",
+    "review": "node scripts/lab-review.ts",
+    "doctor": "node --test --test-name-pattern=MCP test/editor.test.ts",
+    "bench": "node scripts/bench.ts",
+    "reindex": "node scripts/reindex.ts",
+    "preview": "node scripts/preview.ts",
+    "mcp": "node src/mcp/stdio.ts",
+    "admin": "node src/admin.ts",
+    "catalog": "node src/mcp/catalog.ts",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^24.0.0"
+  },
+  "license": "GPL-3.0-only"
+}
